@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<!-- agv_juhdi_robot: forklift AGV dengan collision primitif (box/sphere/cylinder) untuk simulasi Gazebo ringan. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="agv_juhdi_robot">
+  <material name="orange"><color rgba="0.85 0.40 0.10 1"/></material>
+  <material name="grey"><color rgba="0.55 0.55 0.55 1"/></material>
+  <material name="white"><color rgba="0.92 0.92 0.92 1"/></material>
+  <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+  <material name="yellow"><color rgba="0.9 0.8 0.1 1"/></material>
+
+  <!-- ====================================================================
+       LINKS
+       ==================================================================== -->
+  <!-- Root: TIDAK ada joint fixed ke "world" supaya AGV bisa bergerak -->
+  <link name="base_footprint"/>
+
+  <link name="body_link">
+    <inertial><origin xyz="-0.0185 0.0000 0.3195" rpy="0 0 0"/><mass value="150"/><inertia ixx="9.61490" ixy="0" ixz="0" iyy="13.98656" iyz="0" izz="14.42056"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/body.stl" scale="1 1 1"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="-0.02 0 0.32" rpy="0 0 0"/><geometry><box size="0.80 0.56 0.52"/></geometry></collision>
+  </link>
+
+  <link name="mast_link">
+    <inertial><origin xyz="0.2830 -0.0203 0.6395" rpy="0 0 0"/><mass value="40"/><inertia ixx="5.97781" ixy="0" ixz="0" iyy="4.84224" iyz="0" izz="1.60021"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/mast.stl" scale="1 1 1"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.283 -0.020 0.640" rpy="0 0 0"/><geometry><box size="0.16 0.48 1.15"/></geometry></collision>
+  </link>
+
+  <link name="leg_left_link">
+    <inertial><origin xyz="0.7000 0.2550 0.0400" rpy="0 0 0"/><mass value="6"/><inertia ixx="0.00830" ixy="0" ixz="0" iyy="0.32110" iyz="0" izz="0.32720"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/leg_left.stl" scale="1 1 1"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.60 0.255 0.045" rpy="0 0 0"/><geometry><box size="0.85 0.09 0.07"/></geometry></collision>
+  </link>
+
+  <link name="leg_right_link">
+    <inertial><origin xyz="0.7000 -0.2550 0.0400" rpy="0 0 0"/><mass value="6"/><inertia ixx="0.00830" ixy="0" ixz="0" iyy="0.32110" iyz="0" izz="0.32720"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/leg_right.stl" scale="1 1 1"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.60 -0.255 0.045" rpy="0 0 0"/><geometry><box size="0.85 0.09 0.07"/></geometry></collision>
+  </link>
+
+  <link name="lift_carriage_link">
+    <inertial><origin xyz="0.3770 -0.0128 0.4013" rpy="0 0 0"/><mass value="15"/><inertia ixx="0.62176" ixy="0" ixz="0" iyy="0.13154" iyz="0" izz="0.58431"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/lift_carriage.stl" scale="1 1 1"/></geometry><material name="yellow"/></visual>
+    <collision><origin xyz="0.377 -0.013 0.401" rpy="0 0 0"/><geometry><box size="0.12 0.54 0.45"/></geometry></collision>
+  </link>
+
+  <link name="fork_left_link">
+    <inertial><origin xyz="0.8935 0.2550 0.3409" rpy="0 0 0"/><mass value="5"/><inertia ixx="0.02184" ixy="0" ixz="0" iyy="0.37640" iyz="0" izz="0.36464"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/fork_left.stl" scale="1 1 1"/></geometry><material name="white"/></visual>
+    <!-- Collision bilah horizontal (tine) -->
+    <collision><origin xyz="0.90 0.255 0.22" rpy="0 0 0"/><geometry><box size="0.95 0.10 0.04"/></geometry></collision>
+    <!-- Collision sandaran vertikal garpu (back) -->
+    <collision><origin xyz="0.44 0.255 0.40" rpy="0 0 0"/><geometry><box size="0.05 0.10 0.35"/></geometry></collision>
+  </link>
+
+  <link name="fork_right_link">
+    <inertial><origin xyz="0.8935 -0.2550 0.3409" rpy="0 0 0"/><mass value="5"/><inertia ixx="0.02184" ixy="0" ixz="0" iyy="0.37640" iyz="0" izz="0.36464"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/fork_right.stl" scale="1 1 1"/></geometry><material name="white"/></visual>
+    <!-- Collision bilah horizontal (tine) -->
+    <collision><origin xyz="0.90 -0.255 0.22" rpy="0 0 0"/><geometry><box size="0.95 0.10 0.04"/></geometry></collision>
+    <!-- Collision sandaran vertikal garpu (back) -->
+    <collision><origin xyz="0.44 -0.255 0.40" rpy="0 0 0"/><geometry><box size="0.05 0.10 0.35"/></geometry></collision>
+  </link>
+
+  <link name="wheel_left_link">
+    <inertial><origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/><mass value="4"/><inertia ixx="0.01143" ixy="0" ixz="0" iyy="0.02205" iyz="0" izz="0.01143"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/wheel_left.stl" scale="1 1 1"/></geometry><material name="black"/></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.105" length="0.035"/></geometry></collision>
+  </link>
+
+  <link name="wheel_right_link">
+    <inertial><origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/><mass value="4"/><inertia ixx="0.01143" ixy="0" ixz="0" iyy="0.02205" iyz="0" izz="0.01143"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/wheel_right.stl" scale="1 1 1"/></geometry><material name="black"/></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.105" length="0.035"/></geometry></collision>
+  </link>
+
+  <link name="caster_left_link">
+    <inertial><origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/><mass value="1"/><inertia ixx="0.00127" ixy="0" ixz="0" iyy="0.00202" iyz="0" izz="0.00219"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/caster_left.stl" scale="1 1 1"/></geometry><material name="grey"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.042"/></geometry></collision>
+  </link>
+
+  <link name="caster_right_link">
+    <inertial><origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/><mass value="1"/><inertia ixx="0.00127" ixy="0" ixz="0" iyy="0.00202" iyz="0" izz="0.00219"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/caster_right.stl" scale="1 1 1"/></geometry><material name="grey"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.042"/></geometry></collision>
+  </link>
+
+  <link name="lidar_link">
+    <inertial><origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/><mass value="0.5"/><inertia ixx="0.00055" ixy="0" ixz="0" iyy="0.00041" iyz="0" izz="0.00044"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/lidar.stl" scale="1 1 1"/></geometry><material name="grey"/></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.0595 0.0831 0.0788"/></geometry></collision>
+  </link>
+
+  <link name="mag_sensor_front_link">
+    <inertial><origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/><mass value="0.2"/><inertia ixx="0.00046" ixy="0" ixz="0" iyy="0.00004" iyz="0" izz="0.00044"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/mag_sensor_front.stl" scale="1 1 1"/></geometry><material name="grey"/></visual>
+  </link>
+
+  <link name="mag_sensor_rear_link">
+    <inertial><origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/><mass value="0.2"/><inertia ixx="0.00046" ixy="0" ixz="0" iyy="0.00004" iyz="0" izz="0.00044"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://agv_juhdi/meshes/visual/mag_sensor_rear.stl" scale="1 1 1"/></geometry><material name="grey"/></visual>
+  </link>
+
+  <!-- ====================================================================
+       JOINTS
+       ==================================================================== -->
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="body_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="mast_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="mast_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="leg_left_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="leg_left_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="leg_right_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="leg_right_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="lift_joint" type="prismatic">
+    <parent link="body_link"/>
+    <child link="lift_carriage_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.165" upper="0.6" effort="2000" velocity="0.2"/>
+  </joint>
+
+  <joint name="fork_left_joint" type="fixed">
+    <parent link="lift_carriage_link"/>
+    <child link="fork_left_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="fork_right_joint" type="fixed">
+    <parent link="lift_carriage_link"/>
+    <child link="fork_right_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="wheel_left_joint" type="continuous">
+    <parent link="body_link"/>
+    <child link="wheel_left_link"/>
+    <origin xyz="0 0.289 0.1045" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="wheel_right_joint" type="continuous">
+    <parent link="body_link"/>
+    <child link="wheel_right_link"/>
+    <origin xyz="0 -0.289 0.1055" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="caster_left_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="caster_left_link"/>
+    <origin xyz="0.81 0.255 0.042" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="caster_right_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="caster_right_link"/>
+    <origin xyz="0.81 -0.255 0.042" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="-0.4055 0.0116 0.1509" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="mag_sensor_front_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="mag_sensor_front_link"/>
+    <origin xyz="0.1749 0 0.0535" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="mag_sensor_rear_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="mag_sensor_rear_link"/>
+    <origin xyz="-0.3349 0 0.0505" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ====================================================================
+       GAZEBO PROPERTIES & ROS 2 CONTROL
+       ==================================================================== -->
+  <gazebo reference="wheel_left_link"><mu1>1.0</mu1><mu2>1.0</mu2><kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth></gazebo>
+  <gazebo reference="wheel_right_link"><mu1>1.0</mu1><mu2>1.0</mu2><kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth></gazebo>
+  <gazebo reference="caster_left_link"><mu1>0.05</mu1><mu2>0.05</mu2><kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth></gazebo>
+  <gazebo reference="caster_right_link"><mu1>0.05</mu1><mu2>0.05</mu2><kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth></gazebo>
+  <gazebo reference="fork_left_link"><mu1>1.2</mu1><mu2>1.2</mu2><kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth></gazebo>
+  <gazebo reference="fork_right_link"><mu1>1.2</mu1><mu2>1.2</mu2><kp>1000000.0</kp><kd>100.0</kd><minDepth>0.001</minDepth></gazebo>
+
+  <!-- ROS 2 CONTROL (gz_ros2_control) -->
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <joint name="lift_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="wheel_left_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="wheel_right_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find agv_juhdi)/config/ros2_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>

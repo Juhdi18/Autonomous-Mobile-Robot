@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- === Link Macro === -->
+  <xacro:macro name="mesh_link" params="name mesh collision_mesh px py pz">
+    <link name="${name}">
+      <visual>
+        <origin xyz="${-px*s} ${-py*s} ${-pz*s}" rpy="0 0 0"/>
+        <geometry>
+          <!-- Menggunakan file://$(find ...) agar path mesh dibaca sempurna oleh Gazebo -->
+          <mesh filename="package://agv_juhdi/meshes/visual/${mesh}" scale="${mesh_scale}"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="${-px*s} ${-py*s} ${-pz*s}" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://agv_juhdi/meshes/collision/${collision_mesh}" scale="${mesh_scale}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="${link_mass}"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="${link_inertia}" ixy="0.0" ixz="0.0"
+                 iyy="${link_inertia}" iyz="0.0" izz="${link_inertia}"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+  
+  <!-- === Joint Macros === -->
+  <!-- Revolute -->
+  <xacro:macro name="rev_joint" params="name parent child px py pz cx cy cz axis lower upper">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${(cx-px)*s} ${(cy-py)*s} ${(cz-pz)*s}" rpy="0 0 0"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Fixed -->
+  <xacro:macro name="fix_joint" params="name parent child px py pz cx cy cz">
+    <joint name="${name}" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${(cx-px)*s} ${(cy-py)*s} ${(cz-pz)*s}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Continuous -->
+  <xacro:macro name="cont_joint" params="name parent child px py pz cx cy cz axis">
+    <joint name="${name}" type="continuous">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${(cx-px)*s} ${(cy-py)*s} ${(cz-pz)*s}" rpy="0 0 0"/>
+      <axis xyz="${axis}"/>
+      <limit effort="${effort}" velocity="${velocity}"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Prismatic -->
+  <xacro:macro name="prism_joint" params="name parent child px py pz cx cy cz axis lower upper">
+    <joint name="${name}" type="prismatic">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${(cx-px)*s} ${(cy-py)*s} ${(cz-pz)*s}" rpy="0 0 0"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Floating -->
+  <xacro:macro name="float_joint" params="name parent child px py pz cx cy cz">
+    <joint name="${name}" type="floating">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${(cx-px)*s} ${(cy-py)*s} ${(cz-pz)*s}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Planar -->
+  <xacro:macro name="planar_joint" params="name parent child px py pz cx cy cz axis">
+    <joint name="${name}" type="planar">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${(cx-px)*s} ${(cy-py)*s} ${(cz-pz)*s}" rpy="0 0 0"/>
+      <axis xyz="${axis}"/>
+    </joint>
+  </xacro:macro>
+</robot>
